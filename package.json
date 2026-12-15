@@ -3,7 +3,8 @@
   "displayName": "Events.md",
   "description": "Visualize events.md as a timeline",
   "version": "0.0.1",
-  "publisher": "onigi",
+  "icon": "icon.png",
+  "publisher": "onigidev",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -94,6 +95,7 @@
     "onLanguage:markdown"
   ],
   "scripts": {
+    "vscode:prepublish": "npm run build",
     "build": "node esbuild.mjs",
     "watch": "node esbuild.mjs --watch",
     "typecheck": "tsc --noEmit",
