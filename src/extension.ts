@@ -5,7 +5,7 @@ import type { HostMessage, WebviewMessage } from './messages';
 import { parseEvents } from './parser';
 
 export function activate(context: vscode.ExtensionContext) {
-  const diagnostics = vscode.languages.createDiagnosticCollection('eventsMd');
+  const diagnostics = vscode.languages.createDiagnosticCollection('eventsmd');
   let timeline: ReturnType<typeof openPanel> | undefined;
   let editorFeatures: vscode.Disposable | undefined;
 
@@ -13,7 +13,7 @@ export function activate(context: vscode.ExtensionContext) {
     editorFeatures?.dispose();
     const file = eventsUri();
     editorFeatures = file && registerEditorFeatures(file);
-    vscode.commands.executeCommand('setContext', 'eventsMd.files', file ? [file.fsPath] : []);
+    vscode.commands.executeCommand('setContext', 'eventsmd.files', file ? [file.fsPath] : []);
   };
   setupEditor();
 
@@ -24,7 +24,7 @@ export function activate(context: vscode.ExtensionContext) {
     }
     const file = eventsUri();
     if (!file) {
-      vscode.window.showErrorMessage('Open a folder or set an absolute path in eventsMd.filePath.');
+      vscode.window.showErrorMessage('Open a folder or set an absolute path in eventsmd.filePath.');
       return;
     }
     timeline = openPanel(context, diagnostics, file, line);
@@ -35,10 +35,10 @@ export function activate(context: vscode.ExtensionContext) {
     diagnostics,
     { dispose: () => editorFeatures?.dispose() },
     vscode.workspace.onDidChangeConfiguration((event) => {
-      if (event.affectsConfiguration('eventsMd.filePath')) setupEditor();
+      if (event.affectsConfiguration('eventsmd.filePath')) setupEditor();
     }),
-    vscode.commands.registerCommand('eventsMd.openTimeline', () => showTimeline()),
-    vscode.commands.registerCommand('eventsMd.showInTimeline', () => {
+    vscode.commands.registerCommand('eventsmd.openTimeline', () => showTimeline()),
+    vscode.commands.registerCommand('eventsmd.showInTimeline', () => {
       const editor = vscode.window.activeTextEditor;
       if (!editor) return;
       const { document, selection } = editor;
@@ -60,7 +60,7 @@ export function activate(context: vscode.ExtensionContext) {
 
 function eventsUri(): vscode.Uri | undefined {
   const folder = vscode.workspace.workspaceFolders?.[0];
-  const configured = vscode.workspace.getConfiguration('eventsMd', folder?.uri).get<string>('filePath', 'events.md');
+  const configured = vscode.workspace.getConfiguration('eventsmd', folder?.uri).get<string>('filePath', 'events.md');
   if (path.isAbsolute(configured)) return vscode.Uri.file(configured);
   return folder && vscode.Uri.joinPath(folder.uri, configured);
 }
@@ -73,7 +73,7 @@ function openPanel(
 ) {
   const dist = vscode.Uri.joinPath(context.extensionUri, 'dist');
   const panel = vscode.window.createWebviewPanel(
-    'eventsMd.timeline',
+    'eventsmd.timeline',
     'Events Timeline',
     // 行から移動したときは、そのまま編集を続けられるようにする
     { viewColumn: vscode.ViewColumn.Beside, preserveFocus: line !== undefined },
@@ -129,7 +129,7 @@ function openPanel(
       if (event.document.uri.toString() === file.toString()) schedule();
     }),
     vscode.workspace.onDidChangeConfiguration((event) => {
-      const next = event.affectsConfiguration('eventsMd.filePath') && eventsUri();
+      const next = event.affectsConfiguration('eventsmd.filePath') && eventsUri();
       if (!next) return;
       file = next;
       watcher.dispose();

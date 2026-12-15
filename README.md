@@ -1,6 +1,6 @@
-# Events.md
+# Markdown Events Timeline
 
-Shows your project's `events.md` as a timeline. Open it with the calendar icon in the editor title bar, or run `Events.md: Open Timeline`.
+Shows your project's `events.md` as a timeline. Open it with the calendar icon in the editor title bar, or run `events-md: Open Timeline`.
 
 ## Format
 
@@ -48,7 +48,7 @@ The filter button next to the search box filters by tag and hides past events.
 
 ## Settings
 
-`eventsMd.filePath` sets the file to show, relative to the workspace root or absolute. The default is `events.md`.
+`eventsmd.filePath` sets the file to show, relative to the workspace root or absolute. The default is `events.md`.
 
 Date and tag colors in the editor follow your theme. To change them:
 

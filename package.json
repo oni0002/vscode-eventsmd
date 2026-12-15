@@ -1,6 +1,6 @@
 {
-  "name": "events-md",
-  "displayName": "Events.md",
+  "name": "vscode-eventsmd",
+  "displayName": "Markdown Events Timeline",
   "description": "Visualize events.md as a timeline",
   "version": "0.0.1",
   "icon": "icon.png",
@@ -18,43 +18,43 @@
   "contributes": {
     "commands": [
       {
-        "command": "eventsMd.openTimeline",
+        "command": "eventsmd.openTimeline",
         "title": "Open Timeline",
-        "category": "Events.md",
+        "category": "events-md",
         "icon": "$(calendar)"
       },
       {
-        "command": "eventsMd.showInTimeline",
+        "command": "eventsmd.showInTimeline",
         "title": "Show in Events Timeline",
-        "category": "Events.md"
+        "category": "events-md"
       }
     ],
     "menus": {
       "editor/context": [
         {
-          "command": "eventsMd.showInTimeline",
-          "when": "resourcePath in eventsMd.files",
-          "group": "1_eventsMd"
+          "command": "eventsmd.showInTimeline",
+          "when": "resourcePath in eventsmd.files",
+          "group": "1_eventsmd"
         }
       ],
       "commandPalette": [
         {
-          "command": "eventsMd.showInTimeline",
-          "when": "resourcePath in eventsMd.files"
+          "command": "eventsmd.showInTimeline",
+          "when": "resourcePath in eventsmd.files"
         }
       ],
       "editor/title": [
         {
-          "command": "eventsMd.openTimeline",
-          "when": "resourcePath in eventsMd.files",
+          "command": "eventsmd.openTimeline",
+          "when": "resourcePath in eventsmd.files",
           "group": "navigation"
         }
       ]
     },
     "configuration": {
-      "title": "Events.md",
+      "title": "events-md",
       "properties": {
-        "eventsMd.filePath": {
+        "eventsmd.filePath": {
           "type": "string",
           "default": "events.md",
           "scope": "resource",
