@@ -1,0 +1,405 @@
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--vscode-foreground);
+  font-family: var(--vscode-font-family);
+  font-size: var(--vscode-font-size);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+}
+
+.search {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-right: 2px;
+  background: var(--vscode-input-background);
+  border: 1px solid var(--vscode-input-border, var(--vscode-panel-border));
+  border-radius: 6px;
+}
+
+.search:focus-within {
+  border-color: var(--vscode-focusBorder);
+}
+
+#search {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px;
+  color: var(--vscode-input-foreground);
+  background: none;
+  border: 0;
+  outline: 0;
+  font: inherit;
+}
+
+button {
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+button:hover {
+  background: var(--vscode-toolbar-hoverBackground);
+}
+
+button:focus-visible {
+  outline: 1px solid var(--vscode-focusBorder);
+}
+
+/* codicon.css の定義より詳細度を上げる */
+button.icon.codicon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 3px;
+  border-radius: 5px;
+}
+
+#filter[data-count]:not([data-count=''])::after {
+  content: attr(data-count);
+  font-family: var(--vscode-font-family);
+  font-size: 11px;
+}
+
+#tags {
+  position: absolute;
+  z-index: 10;
+  top: 100%;
+  right: 8px;
+  min-width: 160px;
+  max-width: calc(100% - 48px);
+  max-height: 60vh;
+  padding: 4px;
+  overflow-y: auto;
+  color: var(--vscode-menu-foreground, var(--vscode-foreground));
+  background: var(--vscode-menu-background, var(--vscode-editorHoverWidget-background));
+  border: 1px solid var(--vscode-menu-border, var(--vscode-editorHoverWidget-border));
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 3px 8px 3px 4px;
+  overflow-wrap: anywhere;
+  text-align: left;
+  border-radius: 4px;
+  font: inherit;
+}
+
+.row[aria-checked='false'] .codicon {
+  visibility: hidden;
+}
+
+#tags hr {
+  margin: 4px 0;
+  border: 0;
+  border-top: 1px solid var(--vscode-menu-separatorBackground, var(--vscode-panel-border));
+}
+
+.tag {
+  padding: 1px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: var(--vscode-badge-foreground);
+  background: var(--vscode-badge-background);
+}
+
+main {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+#scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  /* VS Code が継承させる scrollbar-color があると ::-webkit-scrollbar が効かない */
+  scrollbar-color: auto;
+}
+
+#scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+#scroll::-webkit-scrollbar-thumb {
+  min-height: 24px;
+  border-radius: 4px;
+  background: var(--vscode-scrollbarSlider-background);
+}
+
+#scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--vscode-scrollbarSlider-hoverBackground);
+}
+
+#scroll::-webkit-scrollbar-thumb:active {
+  background: var(--vscode-scrollbarSlider-activeBackground);
+}
+
+#zoom {
+  position: absolute;
+  z-index: 4;
+  right: 16px;
+  bottom: 8px;
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: var(--vscode-editorWidget-background, var(--vscode-editor-background));
+  border: 1px solid var(--vscode-editorWidget-border, var(--vscode-panel-border));
+  border-radius: 6px;
+}
+
+#hint {
+  position: fixed;
+  z-index: 20;
+  width: max-content;
+  max-width: calc(100% - 8px);
+  box-sizing: border-box;
+  padding: 3px 8px;
+  overflow-wrap: anywhere;
+  pointer-events: none;
+  color: var(--vscode-editorHoverWidget-foreground);
+  background: var(--vscode-editorHoverWidget-background);
+  border: 1px solid var(--vscode-editorHoverWidget-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+}
+
+/* 見出し列の上の空いた角に置く */
+#fold {
+  position: absolute;
+  z-index: 4;
+  top: 4px;
+  left: 4px;
+}
+
+#popup {
+  position: absolute;
+  z-index: 5;
+  box-sizing: border-box;
+  width: min(320px, calc(100% - 8px));
+  max-height: 320px;
+  padding: 6px 10px 8px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  color: var(--vscode-editorHoverWidget-foreground);
+  background: var(--vscode-editorHoverWidget-background);
+  border: 1px solid var(--vscode-editorHoverWidget-border);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--vscode-widget-shadow);
+}
+
+.head {
+  display: flex;
+  gap: 2px;
+  align-items: flex-start;
+}
+
+.head h2 {
+  flex: 1;
+}
+
+h2 {
+  margin: 4px 0;
+  font-size: 1.1em;
+}
+
+.date {
+  color: var(--vscode-descriptionForeground);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 6px 0;
+}
+
+ul {
+  padding-left: 18px;
+}
+
+a {
+  color: var(--vscode-textLink-foreground);
+}
+
+#error {
+  margin: 8px;
+  color: var(--vscode-errorForeground);
+}
+
+/*
+ * vis-timeline の配色を VS Code のテーマに合わせる上書き。
+ * standalone 版は CSS を実行時に後から注入するので、#timeline で詳細度を上げないと負ける
+ */
+#timeline {
+  .vis-timeline,
+  .vis-panel.vis-center,
+  .vis-panel.vis-left,
+  .vis-panel.vis-right,
+  .vis-panel.vis-top,
+  .vis-panel.vis-bottom,
+  .vis-foreground .vis-group,
+  .vis-labelset .vis-label,
+  .vis-time-axis .vis-grid.vis-minor,
+  .vis-time-axis .vis-grid.vis-major {
+    border-color: var(--vscode-panel-border);
+  }
+
+  .vis-time-axis .vis-text,
+  .vis-labelset .vis-label {
+    color: var(--vscode-foreground);
+  }
+
+  /* 外枠の上辺は一番上でだけ見えて線が二重になる。ライブラリが枠幅 1px 前提で配置するので、消さずに画面外へ出す */
+  .vis-timeline {
+    top: -1px;
+  }
+
+  /* 日付の軸と左上の角を上に固定する */
+  .vis-panel.vis-top {
+    position: sticky !important;
+    z-index: 2;
+    /* sticky は枠からはみ出せず、ライブラリが指定する left のままだと本体より左へ押し戻される */
+    left: auto !important;
+    margin-left: var(--side);
+  }
+
+  &::before {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: block;
+    box-sizing: border-box;
+    width: calc(var(--side) + 1px);
+    height: var(--axis);
+    margin-bottom: calc(-1 * var(--axis));
+    content: '';
+  }
+
+  &::before,
+  .vis-panel.vis-top {
+    background: var(--vscode-editor-background);
+    border-bottom: 1px solid var(--vscode-panel-border);
+  }
+
+  .vis-labelset .vis-label {
+    cursor: pointer;
+  }
+
+  /* overflow: hidden はスクロール枠とみなされ、中の sticky が効かなくなる */
+  .vis-timeline,
+  .vis-panel.vis-left,
+  .vis-labelset {
+    overflow: clip;
+  }
+
+  /* 長いセクション名 1 つで列が広がると、タイムラインが潰れる */
+  .vis-labelset .vis-label .vis-inner {
+    position: sticky;
+    top: var(--axis);
+    max-width: min(180px, 30vw);
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .vis-labelset .vis-label .vis-inner::before {
+    margin-right: 4px;
+    font: normal normal normal 14px/1 codicon;
+    vertical-align: text-bottom;
+    content: '\eab4';
+  }
+
+  .vis-labelset .vis-label.collapsed .vis-inner::before {
+    content: '\eab6';
+  }
+
+  .vis-item {
+    color: var(--vscode-editor-foreground);
+    background: color-mix(in srgb, var(--vscode-charts-blue) 30%, var(--vscode-editor-background));
+    border-color: var(--vscode-charts-blue);
+  }
+
+  .vis-item.vis-range {
+    border-radius: 4px;
+  }
+
+  .vis-item.vis-range .vis-item-content {
+    padding: 1px 8px;
+  }
+
+  .vis-item.vis-point .vis-item-content {
+    padding-block: 1px;
+  }
+
+  .vis-item.vis-point {
+    background: none;
+  }
+
+  .vis-item .vis-item-overflow {
+    overflow: visible;
+  }
+
+  .vis-item.vis-range.summary {
+    color: var(--vscode-descriptionForeground);
+    background: color-mix(in srgb, var(--vscode-charts-blue) 15%, var(--vscode-editor-background));
+    font-size: 11px;
+    cursor: pointer;
+  }
+
+  .vis-item.summary .vis-item-overflow {
+    overflow: hidden;
+  }
+
+  .vis-item.vis-range.summary .vis-item-content {
+    padding: 0 6px;
+  }
+
+  .vis-item.vis-selected {
+    background: color-mix(in srgb, var(--vscode-charts-orange) 40%, var(--vscode-editor-background));
+    border-color: var(--vscode-charts-orange);
+  }
+
+  .vis-item.vis-point.vis-selected {
+    background: none;
+  }
+
+  .vis-item .vis-dot {
+    border-color: var(--vscode-charts-blue);
+  }
+
+  .vis-item.vis-selected .vis-dot {
+    border-color: var(--vscode-charts-orange);
+  }
+
+  .vis-current-time {
+    /* vis-timeline が付ける title 属性のヒントを出さない */
+    pointer-events: none;
+    background: var(--vscode-charts-red);
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "name": "events-md",
+  "displayName": "Events.md",
+  "description": "Visualize events.md as a timeline",
+  "version": "0.0.1",
+  "publisher": "onigi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/oni0002/vscode-eventsmd"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "eventsMd.openTimeline",
+        "title": "Open Timeline",
+        "category": "Events.md",
+        "icon": "$(calendar)"
+      },
+      {
+        "command": "eventsMd.showInTimeline",
+        "title": "Show in Events Timeline",
+        "category": "Events.md"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "eventsMd.showInTimeline",
+          "when": "resourcePath in eventsMd.files",
+          "group": "1_eventsMd"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "eventsMd.showInTimeline",
+          "when": "resourcePath in eventsMd.files"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "eventsMd.openTimeline",
+          "when": "resourcePath in eventsMd.files",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Events.md",
+      "properties": {
+        "eventsMd.filePath": {
+          "type": "string",
+          "default": "events.md",
+          "scope": "resource",
+          "description": "Path to the events file, absolute or relative to the workspace root."
+        }
+      }
+    },
+    "semanticTokenTypes": [
+      {
+        "id": "eventDate",
+        "description": "Date or period of an event in events.md"
+      },
+      {
+        "id": "eventTag",
+        "description": "Tag of an event in events.md"
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "markdown",
+        "scopes": {
+          "eventDate": [
+            "comment"
+          ],
+          "eventTag": [
+            "entity.name.tag"
+          ]
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "[markdown]": {
+        "editor.semanticHighlighting.enabled": true
+      }
+    }
+  },
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "scripts": {
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/parser.test.ts"
+  },
+  "dependencies": {
+    "@vscode/codicons": "^0.0.46-24",
+    "vis-timeline": "^8.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.90",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}
